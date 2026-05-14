@@ -1,0 +1,240 @@
+1. What is the difference between a Basic Filter, Advanced Filter, and a Slicer in Power BI? 
+Ans.
+A.Basic Filter
+Used when you want to select specific values from a list.
+Example:
+Show data only for:
+Mumbai
+Delhi
+Pune
+B. Advanced Filter
+Used when filtering with conditions.
+Examples:
+Profit > 10000
+Customer Name contains “Tech”
+Date is after 1-Jan-2025
+AND
+OR
+Greater than
+Less than
+Contains
+C. Slicer
+A slicer is a visual object placed on the report page for easy user interaction.
+Examples:
+Date slicer
+Region slicer
+Product category slicer
+Simple Summary:- 
+Basic Filter → select values
+Advanced Filter → apply conditions
+Slicer → interactive visual filtering on report page
+
+2. Using the Sales dataset, apply a Basic Filter to display only the sales data for the year 2023. 
+Ans. 
+Open your report in Power BI.
+On Date column make format as date.
+Creae new column to find year only
+Go to the Filters Pane.
+Drag the Year column into the filter area.
+Click the filter type dropdown and choose Basic Filtering.
+From the list of years, select 2023 only.
+Select card visual and find sales of 2023 only. 
+File attached. 
+
+3. Create a Pie Chart of Sales by Product and add Slicer that allows users to filter the dataset by Region. 
+Ans. 
+Create pie chart and add sales on values by product.
+Create slicer and add region to use filter on the basis of region. 
+Find the attached file. 
+
+4. What is a Visual-Level Filter, and how does it differ from Page-Level and Report-Level Filters? 
+Ans.
+A. Visual-Level Filter
+A Visual-Level Filter is used to filter data for only one specific visual.
+Example
+Suppose you have:
+A Bar Chart
+A Table
+A Pie Chart
+If you apply a Visual-Level Filter to the Bar Chart for:
+Category = Electronics
+Only the Bar Chart changes.
+The Table and Pie Chart remain unchanged.
+B. Page-Level Filter
+A Page-Level Filter affects every visual on the current report page.
+Example
+If you apply:
+Year = 2025
+Then all visuals on that page display only 2025 data.
+Other report pages are not affected.
+C. Report-Level Filter
+A Report-Level Filter affects the entire report across all pages.
+Example
+If you apply:
+Country = India
+Then every page and every visual in the report shows only India data.
+Simple Comparison
+Visual-Level → one visual
+Page-Level → one page
+Report-Level → whole report
+
+5. Apply a Report-Level Filter so that all visuals in the Power BI report display sales only from India. 
+Ans. 
+Open the report in Power BI Desktop.
+Go to the Filters Pane on the right side.
+Locate the section called Filters on all pages.
+Drag the Country field from the Fields Pane into Filters on all pages.
+In the filter options, select India only.
+Created some visuals to reflect the data. 
+File attached. 
+
+6. What is the role of Drill-Down in Power BI? How does it improve data exploration? 
+Ans. 
+In Microsoft Power BI, Drill-Down is a feature that allows users to move from summarized data to more detailed levels within a visual hierarchy.
+It helps users explore data step-by-step for deeper analysis.
+Drill-Down is used to:
+* Analyze data at multiple levels
+* Navigate from high-level summaries to detailed information
+* Discover trends, patterns, and root causes
+It works with hierarchies such as:
+* Year → Quarter → Month → Day
+* Country → State → City
+* Category → Sub-Category → Product
+Drill-Down Improves Data Exploration :- 
+1. Provides Detailed Insights
+2. Makes Reports Interactive
+3. Helps Identify Trends and Problems
+4. Reduces Report Clutter
+
+7. Using the dataset, create a hierarchy drill-down from 
+ Country → Region → Product Category to analyze sales at different levels. 
+Ans. 
+On the field pane select country and create hierarchy. 
+Add Region and Product into the that hierarchy. 
+Create a visual like Treemap to show the data. 
+Add that hierarchy into the axis and sales on value axis. 
+Click on drill down to turn it on
+File attached. 
+
+8. Implement Drill-Through so that selecting a Product navigates to a detailed report page showing regionwise sales. 
+Create a visual to show the sales for product. 
+Create another visual to show the detailed report for region wise sales. 
+Add product on detailed report in the visualization pane. 
+Go to product page and click on drill through then you will be able 
+to see the region wise sale detailed report according to the product. 
+File attached. 
+
+9. Add a Slicer for Product Category and observe how it interacts with the drill-down hierarchy. 
+Create a hierarchy using country,region and product. 
+Create a slicer using product category. 
+Turn on drill down. 
+While clicking product on slicer we can see changes on the sales by region or by product or by country in the same visual. 
+File attached.
+
+10. Explain the difference between Drill-Down and Drill-Through in Power BI using a real-world example. 
+Ans.
+In Microsoft Power BI, both **Drill-Down** and **Drill-Through** help users explore data, but they work differently.
+1. Drill-Down 
+Drill-Down allows users to move from summarized data to more detailed levels inside the same chart or visual.
+2. Drill-Through
+Drill-Through sends users to another report page with detailed information filtered for the selected item.
+File attached for the real world example
+
+11.Use the Drill-Down feature to analyze sales trends from 
+ Year → Quarter → Month → Day. 
+Ans. 
+Create new column using table view.
+Create year,quarter,month and day column. 
+Create visuals and drag date column consist of year,quarter,month and day. 
+Drage sales and turn drill down on to analyze sales trends. 
+File attached. 
+
+12. Apply a Measure-Based Filter to display only those products where total sales exceed ₹50,000. 
+Hint: Create a Total Sales measure and apply the filter using the measure, not the Sales column. 
+Ans. 
+Create measure using dax for Total sales = SUM(Sheet(sales)).
+Create visuals and drag the total sales and product. 
+Click on filter pane and Show items when value is greater than 50000.
+File attached. 
+
+13. What is the “Keep All Filters” option in Drill-Through? How does it affect user interaction 
+Ans. 
+In Microsoft Power BI, the “Keep All Filters” option in Drill-Through controls whether the current filters and slicer
+selections are carried to the drill-through page.
+What Does “Keep All Filters” Do?
+When enabled:
+* All active filters from the source page are passed to the drill-through page.
+These may include:
+* Slicers
+* Page filters
+* Report filters
+* Visual filters
+along with the selected drill-through field.
+Suppose the main report page has:
+* Country slicer = India
+* Year slicer = 2025
+* Product Category slicer = Electronics
+You right-click:
+* Product = Laptop
+and select:
+* Drill Through → Product Details
+If “Keep All Filters” = ON
+The drill-through page will show data filtered by:
+* Product = Laptop
+* Country = India
+* Year = 2025
+* Category = Electronics
+So users see highly specific results.
+If “Keep All Filters” = OFF
+Only the drill-through field is passed.
+The detail page will show:
+* Product = Laptop
+but ignore:
+* India
+* 2025
+* Electronics filters
+This may display broader data than expected.
+How It Affects User Interaction
+1. Maintains Context
+Users continue seeing data based on their current selections.
+This creates a smoother analysis experience.
+2. Improves Detailed Analysis
+Users can investigate highly filtered scenarios without reapplying filters manually.
+3. Makes Navigation More Intuitive
+The drill-through page behaves consistently with the main report filters.
+When to Use It
+Enable “Keep All Filters” when:
+* You want detailed pages to respect slicers and report context.
+* Users perform focused analysis.
+Disable It when:
+* You want the detail page to show broader information.
+* Only the selected drill-through field should control the page.
+
+14. Create a custom Drill-Through page where selecting a Region shows a detailed view of sales trends over time. 
+Ans.
+Create a visual and show the data by region.
+Create another visual show the data by date (year/month).
+Add region on drill section on visualization pane. 
+By Drill through section you can analyze the trend by over time. 
+File attached. 
+
+15. Design a fully interactive Power BI dashboard using Slicers, Filters, Drill-Down, and Drill-Through to explore sales data.
+Ans. 
+Create slicer for region, category and product and create a visual card for showing count of sales. 
+Create visuals to analyze the data using slicers and create filters to analyze the sales of the product 
+more than 50,000. 
+Turn drill down on to the sales trend on line chart to analyze the sales over year,quarter,month and day. 
+Creaed a drill through to explore the exact number of sales data on region and product visuals on detailed pages. 
+File attached. 
+
+
+
+
+
+
+
+
+
+
+
+
